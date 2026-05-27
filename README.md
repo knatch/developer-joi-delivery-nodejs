@@ -214,3 +214,18 @@ Response Body
 - **Testing**: Jest for unit testing
 - **Development**: Nodemon for hot reloading
 - **API**: RESTful API design
+
+Acceptance Criteria
+1. Product Exists in Cart
+- If the user adds the same product again, the system should update the existing cart line with the new total quantity.
+Example: The cart already has rice. The user adds 3 more. The cart should now show 4 x Rice.
+2. Product Not in Cart
+- If the product does not exist in the cart, it should be added.
+3. Invalid Quantity
+- If the quantity is 0 or negative, the system should reject the request with an error message.
+4. Stock Validation
+- The system should check if the updated quantity exceeds available stock. If so, reject with "Requested quantity exceeds available stock".
+5. Price & Discount Update
+- The return object should include a total price per product
+- The return object should include a grand price which is a sum of all products
+- All pricing should take discounts into account and apply them appropriately
